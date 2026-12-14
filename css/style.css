@@ -1,0 +1,1076 @@
+@font-face {
+    font-family: Kalnia;
+    src: url("../assets/fonts/kalnia.ttf") format("truetype");
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Kedebideri;
+    src: url("../assets/fonts/kedebideri-regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Kedebideri;
+    src: url("../assets/fonts/kedebideri-medium.ttf") format("truetype");
+    font-weight: 500;
+    font-display: swap;
+}
+
+:root {
+    --taupe: #bfa59a;
+    --pudderrosa: #f2dbd5;
+    --blaaviolet: #8187bf;
+    --lavendel: #d8c4f2;
+    --dyb-lilla: #211340;
+    --lys-neutral: #f7f2ed;
+    --lys-neutral-desktop: #f8f3ef;
+    --skrift-overskrift: Kalnia, Georgia, serif;
+    --skrift-tekst: Kedebideri, Arial, sans-serif;
+    --sidebredde: 90rem;
+    --sideafstand: 1.5rem;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--lys-neutral);
+    color: var(--dyb-lilla);
+    font-family: var(--skrift-tekst);
+    line-height: 1.45;
+}
+
+h1, h2, h3 {
+    font-family: var(--skrift-overskrift);
+    font-weight: 500;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.25em;
+}
+
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.visuelt-skjult {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.ramme {
+    max-width: var(--sidebredde);
+    margin-inline: auto;
+    padding-inline: var(--sideafstand);
+}
+
+.top {
+    background: var(--lavendel);
+}
+
+.navigation {
+    display: grid;
+    grid-template-columns: minmax(0, 75fr) minmax(0, 89fr) minmax(0, 74fr) minmax(0, 88fr);
+    gap: 0.5rem 0.25rem;
+    align-items: center;
+    padding-block: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.logo {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: 11.875rem;
+    max-width: 100%;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.menu {
+    display: contents;
+}
+
+.menu a, .kontakt-link {
+    display: grid;
+    place-items: center;
+    min-height: 2.5rem;
+    border-radius: 0.25rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+.kontakt-link-tilfoejelse, .footer-gren, .footer-boelge {
+    display: none;
+}
+
+.menu a:hover, .kontakt-link:hover {
+    text-decoration: underline;
+}
+
+.sidefod {
+    background: var(--dyb-lilla);
+    color: var(--pudderrosa);
+}
+
+.kontakt, .kontakt-oplysninger {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+}
+
+.kontakt {
+    position: relative;
+    padding-block: 2rem;
+}
+
+.kontakt p, .kontakt h2 {
+    margin: 0;
+}
+
+.kontakt h2 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+}
+
+.kontakt-maerke {
+    font-size: 0.8125rem;
+}
+
+.kontakt-oplysninger {
+    font-style: normal;
+}
+
+.kontakt-oplysninger a {
+    text-decoration: none;
+}
+
+.kontakt-oplysninger a:hover, .kontakt-oplysninger a:focus-visible {
+    text-decoration: underline;
+}
+
+@media (min-width: 48rem) {
+    :root {
+        --sideafstand: clamp(1.5rem, 6.667vw, 6rem);
+    }
+
+    body {
+        background: var(--lys-neutral-desktop);
+    }
+
+    .navigation, .menu, .kontakt-oplysninger {
+        display: flex;
+        align-items: center;
+    }
+
+    .navigation {
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 6.25rem;
+        padding-block: 0;
+        font-size: 1rem;
+    }
+
+    .logo {
+        width: clamp(12rem, 19.445vw, 17.5rem);
+    }
+
+    .menu {
+        gap: 1.125rem;
+    }
+
+    .menu a {
+        min-height: 2.75rem;
+        min-width: 4.75rem;
+        padding: 0 0.5rem 0.375rem;
+    }
+
+    .menu a:nth-child(2) {
+        min-width: 5.75rem;
+    }
+
+    .kontakt-link {
+        display: block;
+        min-height: 3rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 1.75rem;
+        background: var(--dyb-lilla);
+        color: var(--pudderrosa);
+        white-space: nowrap;
+    }
+
+    .kontakt-link:focus-visible {
+        outline-color: var(--dyb-lilla);
+    }
+
+    .kontakt-link-tilfoejelse {
+        display: inline;
+    }
+
+    .kontakt {
+        gap: 1.25rem;
+        padding-block: 4.5rem 3rem;
+        font-size: 1.125rem;
+        line-height: 1.3;
+    }
+
+    .kontakt h2 {
+        font-size: 2.5rem;
+        line-height: 1.35;
+    }
+
+    .kontakt-maerke {
+        font-size: 0.875rem;
+        line-height: 1.35;
+    }
+
+    .kontakt-oplysninger {
+        flex-wrap: wrap;
+        gap: 0.75rem 2rem;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+}
+
+@media (min-width: 64rem) {
+    /* Dekorationen ligger i højre side uden at optage plads i tekstens layout. */
+    .footer-gren, .footer-boelge {
+        position: absolute;
+        display: block;
+        height: auto;
+        pointer-events: none;
+    }
+
+    .footer-gren {
+        top: 1.375rem;
+        right: 3rem;
+        width: min(12%, 10.6rem);
+        opacity: 0.48;
+    }
+
+    .footer-boelge {
+        top: 5.625rem;
+        right: 0.625rem;
+        width: min(39%, 35rem);
+    }
+}
+
+.forside-sektion {
+    position: relative;
+    overflow: clip;
+    padding-block: 2.25rem;
+}
+
+.forside-sektion > .ramme {
+    position: relative;
+}
+
+.forside-sektion :is(h1, h2, h3, p) {
+    margin: 0;
+}
+
+.forside-sektion h2 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+}
+
+.hero {
+    background: var(--pudderrosa);
+}
+
+.hero-layout, .hero-tekst, .hero-projekt, .projekter-layout, .projektliste, .om-layout, .om-tekst {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.hero-overlinje {
+    font-size: 0.8125rem;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 9.23vw, 2.25rem);
+    line-height: 1.25;
+}
+
+.cta {
+    justify-self: stretch;
+    border-radius: 1.75rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--dyb-lilla);
+    color: #fff;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+}
+
+.cta:focus-visible {
+    outline-color: var(--dyb-lilla);
+}
+
+.cta:hover, .hero-projekt:hover .hero-projektnavn, .projektkort-link:hover .projekt-cta {
+    text-decoration: underline;
+}
+
+.hero-projekt, .projektkort-link {
+    text-decoration: none;
+}
+
+.hero-projektnavn {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.baggrundsgrafik, .hero-gren, .hero-kurve, .projekt-kurve {
+    display: none;
+}
+
+/* Billede, farvefelt og cirkel skalerer samlet fra den godkendte mobilkomposition på 342 px. */
+.mobil-komposition {
+    position: relative;
+    overflow: clip;
+    aspect-ratio: 342 / var(--billedhoejde-mobil);
+    background: color-mix(in srgb, var(--motivfarve) 12.16%, transparent);
+}
+
+.mobil-komposition::before {
+    content: "";
+    position: absolute;
+    inset: calc(800% / var(--billedhoejde-mobil)) auto calc(2000% / var(--billedhoejde-mobil)) 2.924%;
+    width: 89.474%;
+    background: color-mix(in srgb, var(--motivfarve) 41.96%, transparent);
+}
+
+.komposition-foto, .komposition-cirkel {
+    position: absolute;
+    display: block;
+}
+
+.komposition-foto {
+    top: calc(1700% / var(--billedhoejde-mobil));
+    left: 5.556%;
+    width: 88.889%;
+    height: calc(100% - 3800% / var(--billedhoejde-mobil));
+    object-fit: contain;
+}
+
+.komposition-cirkel {
+    bottom: calc(800% / var(--billedhoejde-mobil));
+    left: 1.462%;
+    width: 9.942%;
+    pointer-events: none;
+}
+
+.komposition-cirkel img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hero-billede, .om-portraet {
+    --motivfarve: var(--taupe);
+}
+
+.hero-billede {
+    --billedhoejde-mobil: 371;
+}
+
+.projektkort-link {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.projektbillede {
+    --billedhoejde-mobil: 266;
+    --billedhoejde-desktop: 465;
+    --billedbredde-desktop: 604;
+}
+
+.projektkort-lav .projektbillede {
+    --billedhoejde-mobil: 241;
+    --billedhoejde-desktop: 424;
+}
+
+.projektkort-jq {
+    --motivfarve: #0b4295;
+}
+
+.projektkort-bord4 {
+    --motivfarve: #c4a45e;
+}
+
+.projektkort-pangea {
+    --motivfarve: #626b3b;
+}
+
+.projektkort-gullev {
+    --motivfarve: #ffb51b;
+}
+
+.projekt-kategori {
+    font-size: 0.75rem;
+}
+
+.projektkort :is(h2, h3) {
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.forside-om {
+    background: var(--lavendel);
+}
+
+.om-portraet {
+    --billedhoejde-mobil: 342;
+}
+
+.om-intro p + p {
+    margin-top: 1.45em;
+}
+
+@media (min-width: 48rem) {
+    .forside-sektion {
+        padding-block: 4.5rem;
+        font-size: 1.125rem;
+        line-height: 1.28;
+    }
+
+    .forside-sektion h2 {
+        font-size: clamp(1.75rem, 2.78vw, 2.5rem);
+        line-height: 1.35;
+    }
+
+    .hero-layout {
+        grid-template-columns: minmax(0, 604fr) minmax(0, 600fr);
+        align-items: center;
+        gap: clamp(1.5rem, 3.06vw, 2.75rem);
+    }
+
+    .hero-tekst, .projekter-layout, .om-tekst {
+        gap: 1.5rem;
+    }
+
+    .hero-overlinje {
+        font-size: 0.875rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 3.89vw, 3.5rem);
+        line-height: 1.34;
+    }
+
+    .hero-intro {
+        max-width: 21rem;
+    }
+
+    .cta {
+        justify-self: start;
+        padding-block: 0.875rem;
+        color: var(--pudderrosa);
+        font-size: 1rem;
+        line-height: 1.25;
+    }
+
+    .hero-projektnavn, .om-portraet::before, .om-portraet .komposition-cirkel {
+        display: none;
+    }
+
+    .baggrundsgrafik {
+        position: absolute;
+        inset: 0;
+        display: block;
+        max-width: var(--sidebredde);
+        margin-inline: auto;
+        pointer-events: none;
+    }
+
+    .baggrundsgrafik img, .hero-gren, .hero-kurve, .projekt-kurve {
+        position: absolute;
+        display: block;
+        height: auto;
+        pointer-events: none;
+    }
+
+    .hero-form-hoejre {
+        right: -3.472%;
+        top: -14%;
+        width: 30.556%;
+    }
+
+    .hero-boelge {
+        left: 0;
+        bottom: -0.84%;
+        width: 32.639%;
+    }
+
+    .hero-form-venstre {
+        left: -7.639%;
+        bottom: 1.96%;
+        width: 34.722%;
+    }
+
+    .hero-billede {
+        aspect-ratio: 600 / 570;
+        background: transparent;
+    }
+
+    .hero-billede::before {
+        inset: 9.474% auto auto 15%;
+        width: 65%;
+        height: 78.596%;
+        background: var(--lavendel);
+    }
+
+    .hero-billede::after {
+        content: "";
+        position: absolute;
+        top: 18.421%;
+        left: 43.333%;
+        width: 43.333%;
+        height: 57.895%;
+        background: var(--blaaviolet);
+    }
+
+    .hero-billede > * {
+        z-index: 1;
+    }
+
+    .hero-billede .komposition-foto {
+        top: 14.035%;
+        left: 16.5%;
+        width: 64%;
+        height: 73.684%;
+    }
+
+    .hero-billede .komposition-cirkel {
+        top: 72.807%;
+        bottom: auto;
+        left: 9.5%;
+        width: 18.667%;
+    }
+
+    .hero-gren {
+        top: 4.222%;
+        left: 69.017%;
+        width: 28.152%;
+    }
+
+    .hero-kurve {
+        top: 2.105%;
+        left: 6.333%;
+        width: 29.167%;
+    }
+
+    .projekter-gren {
+        top: 62.6%;
+        right: 5.88%;
+        width: 14.452%;
+        opacity: 0.32;
+    }
+
+    .projekter-form-nederst {
+        right: 0;
+        top: 57.36%;
+        width: 38.194%;
+    }
+
+    .projekter-boelge {
+        left: -9.028%;
+        top: 44.26%;
+        width: 29.167%;
+    }
+
+    .projekter-orbit {
+        right: 8.333%;
+        top: 1.75rem;
+        width: 18.75%;
+    }
+
+    .projekter-form-oeverst {
+        right: -4.167%;
+        top: clamp(-5.625rem, -6.25vw, -2.5rem);
+        width: 33.333%;
+    }
+
+    .projektliste {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 1.5rem clamp(1.5rem, 2.78vw, 2.5rem);
+    }
+
+    .projektkort-bord4 {
+        margin-top: clamp(2rem, 5.556vw, 5rem);
+    }
+
+    .projektkort-gullev {
+        padding-top: clamp(1.5rem, 4.445vw, 4rem);
+    }
+
+    .projektkort-link {
+        gap: 0.625rem;
+    }
+
+    .projekt-kategori {
+        font-size: 0.875rem;
+    }
+
+    .projektkort :is(h2, h3) {
+        font-size: 1.75rem;
+        line-height: 1.35;
+    }
+
+    .projekt-cta {
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.25;
+    }
+
+    .projektbillede {
+        aspect-ratio: var(--billedbredde-desktop) / var(--billedhoejde-desktop);
+        background: var(--pudderrosa);
+    }
+
+    .projektbillede::before {
+        inset: calc(2500% / var(--billedhoejde-desktop)) auto calc(5100% / var(--billedhoejde-desktop)) calc(2800% / var(--billedbredde-desktop));
+        width: calc(100% - 11000% / var(--billedbredde-desktop));
+        background: var(--lavendel);
+    }
+
+    .projektbillede .komposition-foto {
+        top: calc(4800% / var(--billedhoejde-desktop));
+        left: calc(5600% / var(--billedbredde-desktop));
+        width: calc(100% - 11200% / var(--billedbredde-desktop));
+        height: calc(100% - 9600% / var(--billedhoejde-desktop));
+    }
+
+    .projektbillede .komposition-cirkel {
+        bottom: calc(2200% / var(--billedhoejde-desktop));
+        left: calc(1200% / var(--billedbredde-desktop));
+        width: calc(7200% / var(--billedbredde-desktop));
+    }
+
+    .projekt-kurve {
+        top: calc(500% / var(--billedhoejde-desktop));
+        right: calc(2000% / var(--billedbredde-desktop));
+        width: calc(16000% / var(--billedbredde-desktop));
+    }
+
+    .forside-om {
+        padding-block: 5rem;
+    }
+
+    .om-layout {
+        grid-template-columns: minmax(0, 480fr) minmax(0, 720fr);
+        align-items: center;
+        gap: clamp(1.5rem, 3.333vw, 3rem);
+    }
+
+    .om-portraet {
+        background: transparent;
+    }
+
+    .om-portraet .komposition-foto {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .om-intro {
+        max-width: 42.5rem;
+    }
+
+    .om-intro p + p {
+        margin-top: 1.28em;
+    }
+
+    .om-gren {
+        top: 33.45%;
+        right: 2%;
+        width: 11.775%;
+        opacity: 0.25;
+    }
+
+    .om-form {
+        right: -2.778%;
+        top: clamp(-7.8125rem, -8.68vw, -3rem);
+        width: 40.278%;
+    }
+}
+
+.projektkort-9ni .projektbillede {
+    --billedhoejde-mobil: 371;
+    --billedhoejde-desktop: 634;
+    background: #bfae9924;
+}
+
+.projektkort-9ni .projektbillede::before {
+    background: #bfae998c;
+}
+
+@media (min-width: 48rem) {
+    .oversigt-orbit {
+        top: 2.375rem;
+        right: 7.639%;
+        width: 22.222%;
+    }
+
+    .oversigt-intro-form {
+        top: clamp(-6.25rem, -6.945vw, -3rem);
+        right: -5.208%;
+        width: 41.667%;
+    }
+
+    .oversigt-gren {
+        top: 38.95%;
+        right: 7.65%;
+        width: 18.199%;
+        opacity: 0.38;
+    }
+
+    .oversigt-boelge {
+        top: 27.68%;
+        right: 4.861%;
+        width: 25%;
+    }
+
+    .oversigt-liste-form {
+        top: 22.85%;
+        left: -9.722%;
+        width: 29.861%;
+    }
+}
+
+.case-indhold, .case-grid, .case-fakta, .case-figur {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.case-figur {
+    margin: 0;
+}
+
+.case-retur {
+    justify-self: start;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.case-retur:hover {
+    text-decoration: underline;
+}
+
+.case-indhold > p, .case-billedtekst, .case-tekstblok {
+    max-width: 67.5rem;
+}
+
+.case-tekstblok p + p {
+    margin-top: 1lh;
+}
+
+.case-billedtekst {
+    font-size: 0.8125rem;
+}
+
+.case-fakta h2 {
+    font-size: 1.375rem;
+}
+
+.case-fakta p {
+    max-width: 36.25rem;
+}
+
+.case-resultat {
+    background: var(--case-resultat-baggrund, var(--lavendel));
+}
+
+.case-billede {
+    --billedhoejde-mobil: 241;
+    --billedhoejde-desktop: 424;
+}
+
+.case-billede-bred {
+    --billedhoejde-mobil: 266;
+    --billedbredde-desktop: 1248;
+    --billedhoejde-desktop: var(--case-bred-hoejde, 948);
+}
+
+.case-billede-intro {
+    --billedhoejde-mobil: var(--case-intro-mobil, 241);
+    --billedhoejde-desktop: var(--case-intro-desktop, 853);
+}
+
+.case-billede-proces {
+    --billedhoejde-mobil: var(--case-proces-mobil, 241);
+    --billedhoejde-desktop: var(--case-proces-desktop, 424);
+}
+
+.case-billede-sekundaer {
+    --billedhoejde-mobil: var(--case-sekundaer-mobil, 241);
+    --billedhoejde-desktop: var(--case-sekundaer-desktop, 424);
+    --case-farvefelt: var(--case-sekundaert-farvefelt);
+}
+
+.case-billede-resultat {
+    --billedhoejde-mobil: var(--case-resultat-mobil, 266);
+    --billedhoejde-desktop: var(--case-resultat-desktop, 948);
+}
+
+.case-jq {
+    --motivfarve: #0b4295;
+    --case-billedbaggrund: #dbdde2;
+    --case-farvefelt: #869ec3;
+    --case-resultat-baggrund: #cad1dc;
+}
+
+.case-bord4 {
+    --motivfarve: #c4a45e;
+    --case-billedbaggrund: #f1e9dc;
+    --case-farvefelt: #dfcda8;
+    --case-sekundaert-farvefelt: #afaba7;
+    --case-resultat-baggrund: #ede3d2;
+    --case-intro-mobil: 209;
+    --case-intro-desktop: 735;
+    --case-proces-mobil: 266;
+    --case-proces-desktop: 465;
+    --case-sekundaer-mobil: 209;
+    --case-sekundaer-desktop: 373;
+}
+
+.case-pangea {
+    --motivfarve: #626b3b;
+    --case-billedbaggrund: #e5e2d8;
+    --case-farvefelt: #afb198;
+    --case-sekundaert-farvefelt: #f5e5c8;
+    --case-resultat-baggrund: #dbd8cb;
+    --case-proces-mobil: 266;
+    --case-proces-desktop: 465;
+    --case-sekundaer-mobil: 217;
+    --case-sekundaer-desktop: 385;
+    --case-resultat-mobil: 217;
+    --case-resultat-desktop: 764;
+}
+
+.case-gullev {
+    --motivfarve: #ffb51b;
+    --case-billedbaggrund: #f8ebd4;
+    --case-farvefelt: #fbd588;
+    --case-sekundaert-farvefelt: #a8a9ad;
+    --case-resultat-baggrund: #f9e6c5;
+}
+
+@media (min-width: 48rem) {
+    .case-indhold, .case-figur {
+        gap: 1.5rem;
+    }
+
+    .case-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: clamp(1.5rem, 2.78vw, 2.5rem);
+    }
+
+    .case-galleri {
+        align-items: center;
+    }
+
+    .case-fakta h2 {
+        font-size: 1.75rem;
+    }
+
+    .case-retur {
+        font-size: 1rem;
+        line-height: 1.25;
+    }
+
+    .case-billedtekst {
+        font-size: 0.875rem;
+    }
+
+    .case-billede {
+        background: var(--case-billedbaggrund, var(--pudderrosa));
+    }
+
+    .case-billede::before {
+        background: var(--case-farvefelt, var(--lavendel));
+    }
+
+    .jq-detalje-roed {
+        --case-farvefelt: #ebabaa;
+    }
+
+    .case-intro-orbit {
+        top: 3.25rem;
+        right: 6.944%;
+        width: 20.833%;
+    }
+
+    .case-intro-form {
+        top: clamp(-6.875rem, -7.64vw, -3rem);
+        right: -4.861%;
+        width: 39.583%;
+    }
+
+    .case-kontekst-boelge {
+        top: clamp(6rem, 11.111vw, 10rem);
+        right: 6.944%;
+        width: 23.611%;
+    }
+
+    .case-kontekst-form {
+        top: -3.75rem;
+        right: -5.556%;
+        width: 29.861%;
+    }
+
+    .case-resultat-gren {
+        top: clamp(22rem, 48.26vw, 43.438rem);
+        right: 7.014%;
+        width: 13.916%;
+        opacity: 0.32;
+    }
+
+    .case-resultat-form {
+        top: clamp(20rem, 45.14vw, 40.625rem);
+        right: -4.167%;
+        width: 37.5%;
+    }
+}
+
+.case-9ni {
+    --motivfarve: #8e7963;
+    --case-billedbaggrund: #e9dfd1;
+    --case-farvefelt: #bfae99;
+    --case-bred-hoejde: 770;
+}
+
+.case-9ni .case-billede-bred {
+    --billedhoejde-mobil: 371;
+}
+
+.case-9ni-kontekst {
+    background: var(--lys-neutral);
+}
+
+.case-logoudkast {
+    --motivfarve: #8e7963;
+    width: min(100%, 35rem);
+}
+
+.profil .profil-undertitel, .profil-fakta h3 {
+    font-size: 1.375rem;
+    line-height: 1.25;
+}
+
+.kompetenceliste, .kompetenceliste > li {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+}
+
+.kompetenceliste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 48rem) {
+    .case-9ni .case-billede-bred::before {
+        left: 23.397%;
+        width: 51.282%;
+        bottom: 7.143%;
+    }
+
+    .case-9ni .case-billede-bred .komposition-foto {
+        left: 25.481%;
+        width: 49.038%;
+        height: 87.013%;
+    }
+
+    .case-9ni .case-billede-bred .komposition-cirkel {
+        left: 21.795%;
+        bottom: 3.377%;
+    }
+
+    .profil-layout {
+        grid-template-columns: minmax(0, 513fr) minmax(0, 687fr);
+    }
+
+    .profil .profil-undertitel, .profil-fakta h3 {
+        font-size: 1.75rem;
+        line-height: 1.35;
+    }
+
+    .kompetenceliste {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.5rem, 2.5vw, 2.25rem);
+    }
+
+    .kompetenceliste > li {
+        gap: 0.75rem;
+    }
+
+    .profil .forside-om {
+        padding-block: 4.5rem;
+    }
+
+    .profil-boelge {
+        left: -5.556%;
+        top: 73.6%;
+        width: 33.333%;
+    }
+
+    .profil-form {
+        left: -8.333%;
+        top: 5rem;
+        width: 37.5%;
+    }
+
+    .kompetencer-orbit {
+        top: 1rem;
+        right: 4.861%;
+        width: 14.583%;
+    }
+
+    .kompetencer-form {
+        top: clamp(-5.625rem, -6.25vw, -2.5rem);
+        right: -6.25%;
+        width: 32.639%;
+    }
+
+    .erfaring-boelge {
+        left: 45.139%;
+        top: 50%;
+        width: 29.167%;
+    }
+
+    .erfaring-gren {
+        top: 5.313rem;
+        right: 7.375%;
+        width: 17.079%;
+        opacity: 0.38;
+    }
+
+    .erfaring-form {
+        top: clamp(-6.25rem, -6.945vw, -3rem);
+        right: -2.778%;
+        width: 40.278%;
+    }
+}

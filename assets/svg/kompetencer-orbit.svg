@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="210" height="125" viewBox="0 0 210 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Baggrund / orbit" opacity="0.42" clip-path="url(#clip0_0_66)">
+<path id="Vector" d="M184.935 26.9105C192.029 42.8433 161.991 71.6933 117.844 91.3488C73.6973 111.004 32.1585 114.022 25.0648 98.0895C17.9711 82.1567 48.0087 53.3067 92.1557 33.6512C136.303 13.9957 177.842 10.9778 184.935 26.9105Z" stroke-width="0.986842" stroke="#211340"/>
+<path id="Vector_2" d="M165.526 15.1316C166.842 22.5877 171.009 26.9737 178.026 28.2895C171.009 29.6053 166.842 33.9912 165.526 41.4474C164.211 33.9912 160.044 29.6053 153.026 28.2895C160.044 26.9737 164.211 22.5877 165.526 15.1316Z" fill="#211340"/>
+</g>
+<defs>
+<clipPath id="clip0_0_66">
+<rect width="210" height="125" fill="white"/>
+</clipPath>
+</defs>
+</svg>
