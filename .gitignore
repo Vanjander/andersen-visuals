@@ -1,0 +1,28 @@
+# Lokale PhpStorm-indstillinger
+.idea/
+
+# Midlertidige filer og lokale mapper
+node_modules/
+.cache/
+tmp/
+*.tmp
+*.swp
+*~
+
+# Systemfiler
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Lokale og følsomme konfigurationsfiler
+.env
+.env.*
+!.env.example
+/.aws/
+.npmrc.local
+*.local.json
+*.local.yml
+*.local.yaml
+*.key
+*.pfx
+*.p12
