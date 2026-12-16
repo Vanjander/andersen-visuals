@@ -51,3 +51,19 @@
 ## 14. december 2026 – Projektkategorier
 
 - Vanja bad om at fjerne nummereringen foran projektkategorierne. Codex fjernede præfikserne i den fælles HTML for desktop og mobil. Kategoritekster og layout er bevaret.
+
+## 16. december 2026 – Navigation og favicon
+
+- Vanja godkendte en menu uden Forside-punkt. Codex genbrugte logoets forside-link, tilpassede menuafstandene efter Figma og tilføjede sticky header, ankerafstand og det eksporterede favicon på alle otte sider. Statisk kontrol bestod. Visuel kontrol afventer.
+
+## 16. december 2026 – CSS-animationer
+
+- Vanja bad om diskrete animationer. Codex tilføjede en kort fremtoning i forsidens hero, én rolig bevægelse i to botaniske elementer, et billedløft på projektkort og bløde farveskift. CSS bruger `prefers-reduced-motion` og ændrer ikke elementernes plads i layoutet.
+
+- Efter Vanjas visuelle brugertest gjorde Codex heroens fade tydeligere, lod knappernes tekst og baggrund skifte farve og tilføjede animeret understregning til menuen. De tidligere kort- og greneffekter er bevaret. Genprøvning afventer.
+
+- Efter Vanjas seneste visuelle test fjernede Codex heroens fade og knappernes overgange. Projektkortenes hover og menuens understregning er bevaret. CSS giver de eksisterende grene og cirkler forskellige rolige bevægelser inden for deres grafiske områder.
+
+## 16. december 2026 – Fælles indhold på desktop og mobil
+
+- Vanja bad om at afstemme de otte sidepar efter den opdaterede Figma-prototype. Codex gennemgik alle 16 frames, genbrugte desktopgrafikken og tilføjede de manglende mobile SVG-varianter med `picture` og fælles CSS. Footerens grene og bølger vises på begge bredder. Navigationen viser »Kontakt mig«, og billedet og teksten i 9nI-heroen linker til casesiden. Cirkler, grene og bølger bevæger sig i afgrænsede lag uden JavaScript.

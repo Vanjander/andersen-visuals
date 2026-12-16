@@ -31,6 +31,8 @@
     --skrift-tekst: Kedebideri, Arial, sans-serif;
     --sidebredde: 90rem;
     --sideafstand: 1.5rem;
+    --navigation-hoejde: 8.25rem;
+    scroll-padding-block-start: calc(var(--navigation-hoejde) + 0.5rem);
 }
 
 *, *::before, *::after {
@@ -77,14 +79,19 @@ a:focus-visible {
 }
 
 .top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background: var(--lavendel);
 }
 
 .navigation {
     display: grid;
-    grid-template-columns: minmax(0, 75fr) minmax(0, 89fr) minmax(0, 74fr) minmax(0, 88fr);
+    grid-template-columns: minmax(0, 5.5625rem) minmax(0, 4.625rem) minmax(0, 5.9375rem);
     gap: 0.5rem 0.25rem;
+    justify-content: space-between;
     align-items: center;
+    min-height: var(--navigation-hoejde);
     padding-block: 0.75rem 0.5rem;
     font-size: 0.875rem;
     font-weight: 500;
@@ -116,17 +123,10 @@ a:focus-visible {
     text-decoration: none;
 }
 
-.kontakt-link-tilfoejelse, .footer-gren, .footer-boelge {
-    display: none;
-}
-
-.menu a:hover, .kontakt-link:hover {
-    text-decoration: underline;
-}
-
 .sidefod {
     background: var(--dyb-lilla);
     color: var(--pudderrosa);
+    overflow: clip;
 }
 
 .kontakt, .kontakt-oplysninger {
@@ -137,7 +137,34 @@ a:focus-visible {
 
 .kontakt {
     position: relative;
+    isolation: isolate;
     padding-block: 2rem;
+}
+
+.kontakt > picture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.footer-gren, .footer-boelge {
+    position: absolute;
+    display: block;
+    height: auto;
+}
+
+.footer-gren {
+    top: 0.875rem;
+    right: -1rem;
+    width: min(20%, 4.8125rem);
+    opacity: 0.48;
+}
+
+.footer-boelge {
+    right: -1.25rem;
+    bottom: 0;
+    width: min(65%, 15.75rem);
 }
 
 .kontakt p, .kontakt h2 {
@@ -168,6 +195,7 @@ a:focus-visible {
 @media (min-width: 48rem) {
     :root {
         --sideafstand: clamp(1.5rem, 6.667vw, 6rem);
+        --navigation-hoejde: 6.25rem;
     }
 
     body {
@@ -182,7 +210,6 @@ a:focus-visible {
     .navigation {
         justify-content: space-between;
         gap: 1rem;
-        min-height: 6.25rem;
         padding-block: 0;
         font-size: 1rem;
     }
@@ -201,7 +228,7 @@ a:focus-visible {
         padding: 0 0.5rem 0.375rem;
     }
 
-    .menu a:nth-child(2) {
+    .menu a:first-child {
         min-width: 5.75rem;
     }
 
@@ -217,10 +244,6 @@ a:focus-visible {
 
     .kontakt-link:focus-visible {
         outline-color: var(--dyb-lilla);
-    }
-
-    .kontakt-link-tilfoejelse {
-        display: inline;
     }
 
     .kontakt {
@@ -249,15 +272,7 @@ a:focus-visible {
     }
 }
 
-@media (min-width: 64rem) {
-    /* Dekorationen ligger i højre side uden at optage plads i tekstens layout. */
-    .footer-gren, .footer-boelge {
-        position: absolute;
-        display: block;
-        height: auto;
-        pointer-events: none;
-    }
-
+@media (min-width: 48rem) {
     .footer-gren {
         top: 1.375rem;
         right: 3rem;
@@ -268,6 +283,7 @@ a:focus-visible {
     .footer-boelge {
         top: 5.625rem;
         right: 0.625rem;
+        bottom: auto;
         width: min(39%, 35rem);
     }
 }
@@ -338,8 +354,19 @@ a:focus-visible {
     font-weight: 500;
 }
 
-.baggrundsgrafik, .hero-gren, .hero-kurve, .projekt-kurve {
-    display: none;
+.baggrundsgrafik {
+    position: absolute;
+    inset: 0;
+    max-width: var(--sidebredde);
+    margin-inline: auto;
+    pointer-events: none;
+}
+
+.baggrundsgrafik img, .hero-gren, .hero-kurve, .projekt-kurve {
+    position: absolute;
+    display: block;
+    height: auto;
+    pointer-events: none;
 }
 
 /* Billede, farvefelt og cirkel skalerer samlet fra den godkendte mobilkomposition på 342 px. */
@@ -488,24 +515,19 @@ a:focus-visible {
         line-height: 1.25;
     }
 
-    .hero-projektnavn, .om-portraet::before, .om-portraet .komposition-cirkel {
+    .om-portraet::before {
         display: none;
     }
 
-    .baggrundsgrafik {
-        position: absolute;
-        inset: 0;
-        display: block;
-        max-width: var(--sidebredde);
-        margin-inline: auto;
-        pointer-events: none;
+    .hero-projekt {
+        position: relative;
     }
 
-    .baggrundsgrafik img, .hero-gren, .hero-kurve, .projekt-kurve {
+    .hero-projektnavn {
         position: absolute;
-        display: block;
-        height: auto;
-        pointer-events: none;
+        top: 95.1%;
+        left: 16.5%;
+        right: 0;
     }
 
     .hero-form-hoejre {
@@ -690,6 +712,10 @@ a:focus-visible {
         position: static;
         width: 100%;
         height: auto;
+    }
+
+    .om-portraet .komposition-cirkel {
+        display: none;
     }
 
     .om-intro {
@@ -1072,5 +1098,303 @@ a:focus-visible {
         top: clamp(-6.25rem, -6.945vw, -3rem);
         right: -2.778%;
         width: 40.278%;
+    }
+}
+
+@media (width < 48rem) {
+    .hero-form-hoejre {
+        top: -3.57rem;
+        right: -2.1875rem;
+        width: min(54.15%, 13.2rem);
+    }
+
+    .hero-form-venstre {
+        top: 54.6%;
+        left: -1.875rem;
+        width: min(61.54%, 15rem);
+    }
+
+    .hero-boelge {
+        top: 75.6%;
+        left: -1.875rem;
+        width: min(60.26%, 14.6875rem);
+    }
+
+    .hero-gren {
+        top: 5%;
+        right: 1%;
+        width: 21%;
+    }
+
+    .hero-kurve {
+        top: 2%;
+        left: 3%;
+        width: 28%;
+    }
+
+    .projekt-kurve {
+        top: 1%;
+        right: 2%;
+        width: 23%;
+    }
+
+    .projekter-form-oeverst, .kompetencer-form {
+        top: -2.75rem;
+        right: -2.1875rem;
+        width: min(59%, 14.4rem);
+    }
+
+    .projekter-orbit, .kompetencer-orbit {
+        top: 1.75rem;
+        right: -1.5rem;
+        width: min(34.62%, 8.4375rem);
+    }
+
+    .projekter-boelge {
+        top: 44.26%;
+        left: -1.875rem;
+        width: min(53.85%, 13.125rem);
+    }
+
+    .projekter-form-nederst {
+        top: 57.36%;
+        right: -2.1875rem;
+        width: min(67.69%, 16.5rem);
+    }
+
+    .projekter-gren {
+        top: 62.35%;
+        right: -1.25rem;
+        width: min(27%, 6.625rem);
+        opacity: 0.32;
+    }
+
+    .om-form, .erfaring-form {
+        top: -4.7rem;
+        right: -2.1875rem;
+        width: min(71.38%, 17.4rem);
+    }
+
+    .om-gren {
+        top: 32.8%;
+        right: -0.75rem;
+        width: min(22%, 5.3125rem);
+        opacity: 0.25;
+    }
+
+    .oversigt-intro-form, .case-intro-form {
+        top: -3.5rem;
+        right: -2.1875rem;
+        width: min(71%, 17.5rem);
+    }
+
+    .oversigt-orbit, .case-intro-orbit {
+        top: 1.5rem;
+        right: -1.75rem;
+        width: min(40%, 9.6875rem);
+    }
+
+    .oversigt-liste-form {
+        top: 20.8%;
+        left: -1.875rem;
+        width: min(53%, 12.9rem);
+    }
+
+    .oversigt-boelge {
+        top: 25.2%;
+        right: -2rem;
+        width: min(46%, 11.25rem);
+    }
+
+    .oversigt-gren {
+        top: 35.2%;
+        right: -1.5625rem;
+        width: min(34%, 8.25rem);
+        opacity: 0.38;
+    }
+
+    .case-kontekst-form {
+        top: -3.125rem;
+        right: -2.1875rem;
+        width: min(53%, 12.9rem);
+    }
+
+    .case-kontekst-boelge {
+        top: 12.25rem;
+        right: -1.9375rem;
+        width: min(44%, 10.625rem);
+    }
+
+    .case-9ni .case-kontekst-boelge {
+        top: 8.875rem;
+    }
+
+    .case-resultat-form {
+        top: 50%;
+        right: -2.1875rem;
+        width: min(66.46%, 16.2rem);
+    }
+
+    .case-resultat-gren {
+        top: 53.5%;
+        right: -1.25rem;
+        width: min(26.5%, 6.25rem);
+        opacity: 0.32;
+    }
+
+    .profil-form {
+        top: 7.975rem;
+        left: -1.875rem;
+        width: min(66.46%, 16.2rem);
+    }
+
+    .profil-boelge {
+        bottom: 1rem;
+        left: -1.875rem;
+        width: min(61.54%, 15rem);
+    }
+
+    .kompetencer-orbit {
+        right: -1.1875rem;
+        width: min(27%, 6.5625rem);
+    }
+
+    .erfaring-gren {
+        top: 5.875rem;
+        right: -1.375rem;
+        width: min(31.5%, 7.6875rem);
+        opacity: 0.38;
+    }
+
+    .erfaring-boelge {
+        top: 57%;
+        right: -2.1875rem;
+        width: min(54%, 13.125rem);
+    }
+}
+
+.menu a {
+    position: relative;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.5rem;
+    bottom: 0.375rem;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+}
+
+.menu a:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+}
+
+.kontakt-link:hover {
+    text-decoration: underline;
+}
+
+@keyframes botanisk-bevaegelse {
+    to {
+        transform: translate(var(--gren-x), var(--gren-y)) rotate(var(--gren-vinkel));
+    }
+}
+
+@keyframes farveform-bevaegelse {
+    to {
+        transform: translate(var(--farveform-x), var(--farveform-y));
+    }
+}
+
+@keyframes boelge-bevaegelse {
+    to {
+        transform: translate(var(--boelge-x), var(--boelge-y));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root {
+        --svaev-kort: 2rem;
+        --svaev-lang: 3.375rem;
+    }
+
+    .hero-gren, .footer-gren, .erfaring-gren, .oversigt-gren, .case-resultat-gren, .projekter-gren, .om-gren {
+        --gren-x: 1.375rem;
+        --gren-y: -1.25rem;
+        --gren-vinkel: 2.5deg;
+        transform-origin: 50% 90%;
+        animation: botanisk-bevaegelse 14s ease-in-out infinite alternate;
+    }
+
+    .hero-gren {
+        --gren-x: -1.5rem;
+        --gren-y: 1rem;
+        --gren-vinkel: -3deg;
+        animation-duration: 10s;
+    }
+
+    .footer-gren, .case-resultat-gren {
+        animation-duration: 18s;
+    }
+
+    .footer-boelge, .hero-boelge, .projekter-boelge, .oversigt-boelge,
+    .case-kontekst-boelge, .profil-boelge, .erfaring-boelge, .hero-kurve, .projekt-kurve {
+        --boelge-x: 0.875rem;
+        --boelge-y: -0.5rem;
+        animation: boelge-bevaegelse 12s ease-in-out infinite alternate;
+    }
+
+    .footer-boelge, .oversigt-boelge, .erfaring-boelge {
+        --boelge-x: -1.125rem;
+        --boelge-y: 0.375rem;
+        animation-duration: 16s;
+    }
+
+    .projekt-kurve, .hero-kurve {
+        --boelge-x: -0.5rem;
+        --boelge-y: 0.25rem;
+        animation-duration: 9s;
+    }
+
+    .hero-form-hoejre, .hero-form-venstre, .projekter-form-oeverst, .projekter-form-nederst,
+    .om-form, .oversigt-intro-form, .oversigt-liste-form, .case-intro-form, .case-kontekst-form,
+    .case-resultat-form, .profil-form, .kompetencer-form, .erfaring-form {
+        --farveform-x: calc(-1 * var(--svaev-lang));
+        --farveform-y: var(--svaev-kort);
+        animation: farveform-bevaegelse 23s ease-in-out infinite alternate;
+    }
+
+    .hero-form-venstre, .oversigt-liste-form, .profil-form {
+        --farveform-x: var(--svaev-lang);
+        --farveform-y: calc(-1 * var(--svaev-kort));
+        animation-duration: 21s;
+    }
+
+    .projekter-form-nederst, .case-resultat-form {
+        --farveform-x: calc(-1 * var(--svaev-kort));
+        --farveform-y: calc(-1 * var(--svaev-lang));
+        animation-duration: 25s;
+    }
+
+    .menu a::after {
+        transition: transform 250ms ease;
+    }
+}
+
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    :root {
+        --svaev-kort: 4rem;
+        --svaev-lang: 7rem;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .projektkort-link .projektbillede {
+        transition: transform 200ms ease-out;
+    }
+
+    .projektkort-link:hover .projektbillede {
+        transform: translateY(-0.125rem);
     }
 }

@@ -3,30 +3,39 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Andersen Visuals · Personlig portfolio</title>
+    <title>Andersen Visuals</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
     <header class="top">
         <nav class="ramme navigation" aria-label="Hovednavigation">
-            <a class="logo" href="index.html">
+            <a class="logo" href="index.html" aria-current="page">
                 <img src="assets/images/andersen-visuals-logo.png" alt="Andersen Visuals – forside" width="2172" height="724">
             </a>
             <div class="menu">
-                <a href="index.html" aria-current="page">Forside</a>
                 <a href="projekter.html">Projekter</a>
                 <a href="om-mig.html">Om mig</a>
             </div>
-            <a class="kontakt-link" href="#kontakt">Kontakt<span class="kontakt-link-tilfoejelse"> mig</span></a>
+            <a class="kontakt-link" href="#kontakt">Kontakt mig</a>
         </nav>
     </header>
 
     <main>
         <section class="hero forside-sektion" aria-labelledby="hero-titel">
             <div class="baggrundsgrafik" aria-hidden="true">
-                <img class="hero-form-hoejre" src="assets/svg/hero-form-hoejre.svg" alt="" width="440" height="340">
-                <img class="hero-boelge" src="assets/svg/hero-boelge.svg" alt="" width="470" height="180">
-                <img class="hero-form-venstre" src="assets/svg/hero-form-venstre.svg" alt="" width="500" height="310">
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-hero-form-hoejre.svg">
+                    <img class="hero-form-hoejre" src="assets/svg/hero-form-hoejre.svg" alt="" width="440" height="340">
+                </picture>
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-hero-boelge.svg">
+                    <img class="hero-boelge" src="assets/svg/hero-boelge.svg" alt="" width="470" height="180">
+                </picture>
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-hero-form-venstre.svg">
+                    <img class="hero-form-venstre" src="assets/svg/hero-form-venstre.svg" alt="" width="500" height="310">
+                </picture>
             </div>
             <div class="ramme hero-layout">
                 <div class="hero-tekst">
@@ -52,11 +61,26 @@
 
         <section class="forside-sektion udvalgte" aria-labelledby="projekter-titel">
             <div class="baggrundsgrafik" aria-hidden="true">
-                <img class="projekter-gren" src="assets/svg/projekter-gren.svg" alt="" width="208" height="255" loading="lazy">
-                <img class="projekter-form-nederst" src="assets/svg/projekter-form-nederst.svg" alt="" width="550" height="350" loading="lazy">
-                <img class="projekter-boelge" src="assets/svg/projekter-boelge.svg" alt="" width="420" height="150" loading="lazy">
-                <img class="projekter-orbit" src="assets/svg/projekter-orbit.svg" alt="" width="270" height="170" loading="lazy">
-                <img class="projekter-form-oeverst" src="assets/svg/projekter-form-oeverst.svg" alt="" width="480" height="280" loading="lazy">
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-projekter-gren.svg">
+                    <img class="projekter-gren" src="assets/svg/projekter-gren.svg" alt="" width="208" height="255" loading="lazy">
+                </picture>
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-projekter-form-nederst.svg">
+                    <img class="projekter-form-nederst" src="assets/svg/projekter-form-nederst.svg" alt="" width="550" height="350" loading="lazy">
+                </picture>
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-projekter-boelge.svg">
+                    <img class="projekter-boelge" src="assets/svg/projekter-boelge.svg" alt="" width="420" height="150" loading="lazy">
+                </picture>
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-projekter-orbit.svg">
+                    <img class="projekter-orbit" src="assets/svg/projekter-orbit.svg" alt="" width="270" height="170" loading="lazy">
+                </picture>
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-projekter-form-oeverst.svg">
+                    <img class="projekter-form-oeverst" src="assets/svg/projekter-form-oeverst.svg" alt="" width="480" height="280" loading="lazy">
+                </picture>
             </div>
             <div class="ramme projekter-layout">
                 <h2 id="projekter-titel">Udvalgte projekter</h2>
@@ -132,15 +156,18 @@
 
         <section class="forside-sektion forside-om" aria-labelledby="om-titel">
             <div class="baggrundsgrafik" aria-hidden="true">
-                <img class="om-gren" src="assets/svg/om-gren.svg" alt="" width="170" height="207" loading="lazy">
-                <img class="om-form" src="assets/svg/om-form.svg" alt="" width="580" height="420" loading="lazy">
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-om-gren.svg">
+                    <img class="om-gren" src="assets/svg/om-gren.svg" alt="" width="170" height="207" loading="lazy">
+                </picture>
+                <picture>
+                    <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-om-form.svg">
+                    <img class="om-form" src="assets/svg/om-form.svg" alt="" width="580" height="420" loading="lazy">
+                </picture>
             </div>
             <div class="ramme om-layout">
                 <div class="om-portraet mobil-komposition">
                     <img class="komposition-foto" src="assets/images/vanja-portraet.png" alt="Portræt af Vanja Andersen" width="1254" height="1254" loading="lazy">
-                    <picture class="komposition-cirkel">
-                        <img src="assets/svg/taupe-cirkel-mobil.svg" alt="" width="34" height="34" loading="lazy">
-                    </picture>
                 </div>
                 <div class="om-tekst">
                     <h2 id="om-titel">Personen bag Andersen Visuals</h2>
@@ -163,8 +190,14 @@
                 <a href="mailto:vanja.ander@gmail.com">vanja.ander@gmail.com</a>
                 <a href="tel:+4525599993">Tlf. 25 59 99 93</a>
             </address>
-            <img class="footer-gren" src="assets/svg/footer-gren.svg" alt="" width="170" height="207">
-            <img class="footer-boelge" src="assets/svg/footer-boelge.svg" alt="" width="560" height="190">
+            <picture>
+                <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-footer-gren.svg">
+                <img class="footer-gren" src="assets/svg/footer-gren.svg" alt="" width="170" height="207">
+            </picture>
+            <picture>
+                <source media="(width &lt; 48rem)" srcset="assets/svg/mobil-footer-boelge.svg">
+                <img class="footer-boelge" src="assets/svg/footer-boelge.svg" alt="" width="560" height="190">
+            </picture>
         </section>
     </footer>
 </body>
